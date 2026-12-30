@@ -1,0 +1,3 @@
+User-agent: *
+Allow: /
+Sitemap: https://havnbyte.com/sitemap.xml
