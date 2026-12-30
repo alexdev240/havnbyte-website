@@ -39,7 +39,7 @@ if(canvas){
   run.textContent='Pause';status.textContent='Uploading from the local cache…';
   timer=setInterval(()=>{
    meter.value++;
-   if(meter.value===92)status.textContent='Comparing the remote checksum…';
+   if(meter.value>=92 && meter.value<100)status.textContent='Comparing the remote checksum…';
    if(meter.value===100){clearInterval(timer);timer=0;run.textContent='Replay';status.textContent='✓ Verified in Drive · '+source.value;}
   },92)
  };
