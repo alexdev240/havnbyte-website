@@ -30,9 +30,20 @@ if(canvas){
  draw();window.addEventListener('resize',draw);
  const screen=$('#screen'),lab=$('#lab'),run=$('#run'),source=$('#source'),status=$('#state'),meter=$('progress');
  let timer=0;
- function pause(){clearInterval(timer);timer=0;run.textContent='Resume';status.textContent='Paused at '+meter.value+'%. The remaining data is still local.'}
- function reset(){clearInterval(timer);timer=0;meter.value=0;run.textContent='Start backup';status.textContent='Ready to receive the backup.';$('#client').textContent=source.value.split(' ')[0]}
- source.onchange=reset;$('#reset').onclick=reset;
+ function render(){
+  const size=source.selectedIndex===1?4.8:18.4;
+  const n=meter.value;
+  $('#file').textContent=source.value.split(' · ')[1];
+  $('#cached').textContent=n===100?'0 GB':size+' GB';
+  $('#sent').textContent=(size*Math.min(n/92,1)).toFixed(1)+' GB';
+  $('#pct').textContent=n+'%';
+  $('#count').textContent=n===100?'1 of 1':'0 of 1';
+  lab.classList.toggle('idle',!timer);
+  lab.classList.toggle('done',n===100);
+ }
+ function pause(){clearInterval(timer);timer=0;run.textContent='Resume';status.textContent='Paused at '+meter.value+(meter.value>=92?'%. Verification is still pending.':'%. The cache holds the unverified copy.');render()}
+ function reset(){clearInterval(timer);timer=0;meter.value=0;run.textContent='Start backup';status.textContent='Ready to receive the backup.';$('#client').textContent=source.value.split(' ')[0];render()}
+ source.onchange=reset;reset();$('#reset').onclick=reset;
  run.onclick=()=>{
   if(timer)return pause();
   if(meter.value===100)reset();
@@ -41,6 +52,7 @@ if(canvas){
    meter.value++;
    if(meter.value>=92 && meter.value<100)status.textContent='Comparing the remote checksum…';
    if(meter.value===100){clearInterval(timer);timer=0;run.textContent='Replay';status.textContent='✓ Verified in Drive · '+source.value;}
+   render();
   },92)
  };
  document.querySelectorAll('[data-mode]').forEach(button=>button.onclick=()=>{

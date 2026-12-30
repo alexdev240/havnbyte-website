@@ -3,3 +3,14 @@
 @media(prefers-reduced-motion:reduce){*{scroll-behavior:auto!important;animation:none!important;transition:none!important}}
 a:focus-visible,button:focus-visible,summary:focus-visible,select:focus-visible{outline:2px solid #b7b2ff;outline-offset:4px}
 @media(max-width:480px){.hero h1{font-size:9.55vw}.hero p{font-size:16px}.actions{font-size:13px}.switch button{padding:7px 10px}.git{font-size:12px}.bar{height:50px}}
+.sky{mask-image:linear-gradient(black 74%,transparent)}
+#lab{text-align:left;padding:32px 5%}#lab h2{margin:0;font-size:30px}
+#lab .tools{display:flex;align-items:center;justify-content:space-between;flex-wrap:wrap;gap:12px}
+#lab .flow{margin:0 auto}#lab .actions{justify-content:flex-start}
+.stats{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:12px;margin:20px auto}
+.stats div,.job{background:#14151b;border:1px solid #2d2e39;border-radius:12px;padding:18px}
+.stats span,.job span{font-size:13px;color:#acaec4;display:block}
+.stats b{font-size:clamp(16px,2vw,24px);font-weight:550;letter-spacing:-.03em;font-variant-numeric:tabular-nums}
+.job progress{width:100%;margin-top:12px;height:12px}.job span{float:right}#state{min-height:0;margin:6px 0 16px;font-size:14px}
+#lab select{font-size:14px}#lab.idle s:before{animation-play-state:paused}#lab.done #state{color:#71e5af}
+@media(max-width:620px){.stats{gap:5px;margin:8px 0}.stats div{padding:9px}.stats span{font-size:11px}.stats b{font-size:14px}#lab select{display:block;margin:6px 0;padding:7px}#lab .flow{padding:16px 0}.job{padding:12px}#lab h2{font-size:24px}#lab{padding:20px 4%}.job b{font-size:14px}}
