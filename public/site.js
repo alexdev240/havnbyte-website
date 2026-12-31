@@ -67,11 +67,29 @@ if(canvas){
   }
   $('.bar small').textContent=lab.hidden?'Design preview':'Simulation'
  });
- $('.hero .primary').onclick=()=>$('[data-mode=interactive]').click()
+ $('.hero a[href="#demo"]').onclick=()=>$('[data-mode=interactive]').click()
 }
+document.querySelectorAll('[data-copy]').forEach(button=>{
+ button.addEventListener('click',async()=>{
+  const block=document.getElementById(button.dataset.copy);
+  try{
+   await navigator.clipboard.writeText(block.textContent);
+   button.textContent='Copied';
+  }catch{
+   const range=document.createRange();
+   range.selectNodeContents(block);
+   const selection=window.getSelection();
+   selection.removeAllRanges();
+   selection.addRange(range);
+   button.textContent='Selected';
+  }
+  setTimeout(()=>{button.textContent='Copy'},2000)
+ })
+});
 if($('#releases')){
  fetch('https://api.github.com/repos/alexdev240/Havnbyte/releases?per_page=5',{referrerPolicy:'no-referrer'}).then(r=>r.ok?r.json():[]).then(list=>{
   for(const release of list){
+   if(release.tag_name==='v1.0.0-beta.1')continue;
    if(!release.html_url.startsWith('https://github.com/alexdev240/Havnbyte/releases/'))continue;
    const a=document.createElement('a');a.textContent=(release.prerelease?'Preview · ':'Release · ')+release.tag_name+' ↗';a.href=release.html_url;
    $('#releases').append(a,document.createElement('br'))
